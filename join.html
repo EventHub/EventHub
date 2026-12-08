@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>イベント参加登録 | EventHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>EventHub</h1>
+    <span>EVENT REGISTRATION</span>
+  </header>
+
+  <main class="container">
+    <section class="event-form">
+      <p class="eyebrow">EVENT REGISTRATION</p>
+      <h2 id="eventTitle">イベント情報を読み込み中...</h2>
+      <p id="eventDate"></p>
+      <p id="eventPlace"></p>
+
+      <div id="registrationArea">
+        <h3>参加登録</h3>
+        <form id="joinForm">
+          <label>
+            お名前（テスト用のニックネームでOK）
+            <input id="participantName" type="text"
+              maxlength="30" required placeholder="例：たろう">
+          </label>
+
+          <label>
+            参加可否
+            <select id="attendance">
+              <option value="参加">参加</option>
+              <option value="不参加">不参加</option>
+            </select>
+          </label>
+
+          <button type="submit">回答を送信する</button>
+        </form>
+        <p id="message" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="join.js"></script>
+</body>
+</html>
