@@ -55,8 +55,17 @@ form.addEventListener("submit", (e) => {
     person => person.attendance === "参加"
   ).length;
 
-  localStorage.setItem("events", JSON.stringify(latestEvents));
+ localStorage.setItem("events", JSON.stringify(latestEvents));
 
-  message.textContent = "回答を登録しました！";
-  form.reset();
+message.textContent = "回答を登録しました！";
+form.hidden = true;
+
+const homeLink = document.createElement("a");
+homeLink.href = "index.html";
+homeLink.textContent = "ホーム画面に戻る";
+homeLink.className = "home-button";
+
+message.appendChild(document.createElement("br"));
+message.appendChild(document.createElement("br"));
+message.appendChild(homeLink);
 });

@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>イベント詳細 | EventHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-layout">
+
+<aside class="app-sidebar">
+  <a href="index.html" class="sidebar-brand">
+    <span class="brand-mark">E</span>
+    <span>EventHub</span>
+  </a>
+
+  <div class="sidebar-label">WORKSPACE</div>
+
+  <nav class="sidebar-nav">
+    <a href="index.html" class="sidebar-link">
+      <span class="nav-icon">⌂</span>
+      <span>ダッシュボード</span>
+    </a>
+    <a href="events.html" class="sidebar-link active">
+      <span class="nav-icon">▦</span>
+      <span>イベント管理</span>
+    </a>
+    <a href="accounting.html" class="sidebar-link">
+      <span class="nav-icon">￥</span>
+      <span>会計管理</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-profile">
+      <div class="profile-avatar">EH</div>
+      <div>
+        <strong>Event Organizer</strong>
+        <small>管理ワークスペース</small>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="container">
+
+  <section class="page-intro">
+    <p class="eyebrow">EVENT DETAILS</p>
+    <h1 id="eventTitle">読み込み中...</h1>
+    <p id="eventDate"></p>
+    <p id="eventPlace"></p>
+  </section>
+
+  <section class="detail-actions">
+    <button id="copyUrlButton" class="primary-button">
+      参加登録URLをコピー
+    </button>
+    <button id="deleteEventButton" class="cancel">
+      イベントを削除
+    </button>
+  </section>
+
+  <section class="event-form">
+    <div class="form-heading">
+      <p class="eyebrow">EVENT INFORMATION</p>
+      <h3>イベント情報の編集</h3>
+    </div>
+
+    <form id="editEventForm">
+      <label>
+        イベント名
+        <input id="editName" type="text" required>
+      </label>
+
+      <label>
+        開催日
+        <input id="editDate" type="date" required>
+      </label>
+
+      <label>
+        開催場所
+        <input id="editPlace" type="text" required>
+      </label>
+
+      <div class="form-buttons">
+        <button type="submit" class="primary-button">
+          変更を保存
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="fee-section">
+    <p class="eyebrow">PAYMENT SETTINGS</p>
+    <h2>参加費の設定</h2>
+
+    <form id="feeForm" class="event-form">
+      <label for="attendingFee">参加する人の参加費（円）</label>
+      <input id="attendingFee" type="number"
+        min="0" step="1" required>
+
+      <label for="absentFee">参加しない人の参加費（円）</label>
+      <input id="absentFee" type="number"
+        min="0" step="1" required>
+
+      <button type="submit" class="primary-button">
+        参加費を保存
+      </button>
+    </form>
+
+    <p id="feeMessage" aria-live="polite"></p>
+
+    <div class="fee-summary">
+      <p>
+        回収済み
+        <strong id="collectedFee">¥0</strong>
+      </p>
+      <p>
+        未回収
+        <strong id="uncollectedFee">¥0</strong>
+      </p>
+    </div>
+  </section>
+
+  <section class="management-section">
+    <p class="eyebrow">ATTENDEE MANAGEMENT</p>
+    <h2>参加者管理</h2>
+
+    <div class="summary">
+      <div class="summary-card">
+        <div class="summary-heading">
+          <span class="summary-icon">01</span>
+          <p>参加予定</p>
+        </div>
+        <div class="summary-number">
+          <strong id="attendingCount">0</strong>
+          <span>PEOPLE</span>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-heading">
+          <span class="summary-icon">02</span>
+          <p>不参加</p>
+        </div>
+        <div class="summary-number">
+          <strong id="absentCount">0</strong>
+          <span>PEOPLE</span>
+        </div>
+      </div>
+    </div>
+
+    <form id="addAttendeeForm" class="event-form">
+      <h3>参加者を手動で追加</h3>
+
+      <label>
+        ニックネーム
+        <input id="newAttendeeName" type="text"
+          maxlength="30" required placeholder="例：たろう">
+      </label>
+
+      <label>
+        出欠状況
+        <select id="newAttendeeStatus">
+          <option value="参加">参加</option>
+          <option value="不参加">不参加</option>
+        </select>
+      </label>
+
+      <button type="submit" class="primary-button">
+        参加者を追加
+      </button>
+    </form>
+
+    <div id="attendeeList" class="attendee-list"></div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>EventHub</strong>
+      <span>MAKE EVERY MOMENT COUNT.</span>
+      <p>© 2026 EventHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script src="event-detail.js"></script>
+</body>
+</html>

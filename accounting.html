@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会計管理 | EventHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-layout">
+
+<aside class="app-sidebar">
+  <a href="index.html" class="sidebar-brand">
+    <span class="brand-mark">E</span>
+    <span>EventHub</span>
+  </a>
+
+  <div class="sidebar-label">WORKSPACE</div>
+
+  <nav class="sidebar-nav">
+    <a href="index.html" class="sidebar-link">
+      <span class="nav-icon">⌂</span>
+      <span>ダッシュボード</span>
+    </a>
+    <a href="events.html" class="sidebar-link">
+      <span class="nav-icon">▦</span>
+      <span>イベント管理</span>
+    </a>
+    <a href="accounting.html" class="sidebar-link active">
+      <span class="nav-icon">￥</span>
+      <span>会計管理</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-profile">
+      <div class="profile-avatar">EH</div>
+      <div>
+        <strong>Event Organizer</strong>
+        <small>管理ワークスペース</small>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="container">
+
+  <section class="page-intro">
+    <p class="eyebrow">FINANCIAL MANAGEMENT</p>
+    <h1>会計管理</h1>
+    <p>イベントごとの収入・支出を管理できます。</p>
+  </section>
+
+  <section class="accounting-section">
+    <label for="eventSelect">管理するイベント</label>
+    <select id="eventSelect" class="form-input">
+      <option value="">イベントを選択してください</option>
+    </select>
+  </section>
+
+  <section id="accountingArea" hidden>
+
+    <div class="accounting-summary">
+      <div class="summary-card">
+        <p>収入合計</p>
+        <strong id="totalIncome">¥0</strong>
+      </div>
+
+      <div class="summary-card">
+        <p>支出合計</p>
+        <strong id="totalExpense">¥0</strong>
+      </div>
+
+      <div class="summary-card balance-card">
+        <p>現在の残高</p>
+        <strong id="balance">¥0</strong>
+      </div>
+    </div>
+
+    <section class="accounting-form-section">
+      <p class="eyebrow">NEW TRANSACTION</p>
+      <h2>明細を登録</h2>
+
+      <form id="accountingForm" class="event-form">
+
+        <label for="entryType">種類</label>
+        <select id="entryType" class="form-input" required>
+          <option value="income">収入</option>
+          <option value="expense">支出</option>
+        </select>
+
+        <label for="entryDescription">内容</label>
+        <input id="entryDescription" class="form-input"
+          type="text" maxlength="50"
+          placeholder="例：参加費、会場代" required>
+
+        <label for="entryAmount">金額（円）</label>
+        <input id="entryAmount" class="form-input"
+          type="number" min="1" step="1"
+          placeholder="例：3000" required>
+
+        <label for="entryDate">日付</label>
+        <input id="entryDate" class="form-input"
+          type="date" required>
+
+        <button type="submit" class="primary-button">
+          明細を登録する
+        </button>
+      </form>
+
+      <p id="accountingMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="accounting-list-section">
+      <p class="eyebrow">TRANSACTION HISTORY</p>
+      <h2>会計明細</h2>
+      <div id="accountingList"></div>
+    </section>
+
+  </section>
+
+  <p id="emptyMessage" class="empty-message">
+    まずはイベントを選択してください。
+  </p>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>EventHub</strong>
+      <span>MAKE EVERY MOMENT COUNT.</span>
+      <p>© 2026 EventHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script src="accounting.js"></script>
+</body>
+</html>

@@ -4,67 +4,135 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EventHub - イベント管理</title>
+  <title>EventHub | Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header class="header">
-    <h1>EventHub</h1>
-    <span>EVENT MANAGEMENT</span>
-  </header>
+<body class="app-layout">
 
-  <main class="container">
-    <section class="welcome">
-      <p class="eyebrow">YOUR EVENT DASHBOARD</p>
-      <h2>イベントを、もっと簡単に。</h2>
-      <p>イベントの作成から参加者の管理まで、ここから始めましょう。</p>
-    </section>
+<aside class="app-sidebar">
+  <a href="index.html" class="sidebar-brand">
+    <span class="brand-mark">E</span>
+    <span>EventHub</span>
+  </a>
 
-    <section class="summary">
-      <div class="summary-card">
+  <div class="sidebar-label">WORKSPACE</div>
+
+  <nav class="sidebar-nav">
+    <a href="index.html" class="sidebar-link active">
+      <span class="nav-icon">⌂</span>
+      <span>ダッシュボード</span>
+    </a>
+    <a href="events.html" class="sidebar-link">
+      <span class="nav-icon">▦</span>
+      <span>イベント管理</span>
+    </a>
+    <a href="accounting.html" class="sidebar-link">
+      <span class="nav-icon">￥</span>
+      <span>会計管理</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-profile">
+      <div class="profile-avatar">EH</div>
+      <div>
+        <strong>Event Organizer</strong>
+        <small>管理ワークスペース</small>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="container">
+
+  <section class="welcome">
+    <div class="welcome-content">
+      <p class="eyebrow">DASHBOARD</p>
+      <h1>イベント運営を、<br>もっとスマートに。</h1>
+      <p class="welcome-description">
+        すべてのイベントと大切な情報を、ひとつの場所で。
+      </p>
+    </div>
+    <div class="welcome-decoration">
+      <span class="decoration-line"></span>
+      <span class="decoration-text">PLAN. CONNECT.<br>ENJOY.</span>
+    </div>
+  </section>
+
+  <section class="summary">
+    <div class="summary-card">
+      <div class="summary-heading">
+        <span class="summary-icon">01</span>
         <p>開催イベント</p>
+      </div>
+      <div class="summary-number">
         <strong id="eventCount">0</strong>
+        <span>EVENTS</span>
       </div>
-      <div class="summary-card">
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-heading">
+        <span class="summary-icon">02</span>
         <p>総参加予定者数</p>
+      </div>
+      <div class="summary-number">
         <strong id="participantCount">0</strong>
+        <span>PARTICIPANTS</span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="events-section">
-      <div class="section-heading">
-        <h2>イベント一覧</h2>
-        <button id="addButton">＋ イベントを作成</button>
-      </div>
+  <section class="management-section">
+    <p class="eyebrow">MANAGEMENT</p>
+    <h2>管理メニュー</h2>
 
-      <form id="eventForm" class="event-form" hidden>
-        <h3>新しいイベント</h3>
-        <label>
-          イベント名
-          <input id="eventName" type="text" placeholder="例：交流会" required>
-        </label>
-        <label>
-          開催日
-          <input id="eventDate" type="date" required>
-        </label>
-        <label>
-          開催場所
-          <input id="eventPlace" type="text" placeholder="例：札幌市内" required>
-        </label>
-        <div class="form-buttons">
-          <button type="submit">作成する</button>
-          <button type="button" id="cancelButton" class="cancel">キャンセル</button>
+    <div class="management-grid">
+      <a href="events.html" class="management-card">
+        <span class="management-icon">01</span>
+        <div>
+          <h3>イベント管理</h3>
+          <p>イベントの作成・編集・参加者管理</p>
         </div>
-      </form>
+        <span class="management-arrow">→</span>
+      </a>
 
-      <div id="eventList" class="event-list"></div>
-    </section>
-  </main>
+      <a href="accounting.html" class="management-card">
+        <span class="management-icon">02</span>
+        <div>
+          <h3>会計管理</h3>
+          <p>イベントごとの収入・支出を管理</p>
+        </div>
+        <span class="management-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="events-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">RECENT ACTIVITY</p>
+        <h2>最近のイベント</h2>
+        <p class="section-description">
+          最近作成したイベントを確認できます。
+        </p>
+      </div>
+      <a href="events.html" class="text-link">すべて見る →</a>
+    </div>
+
+    <div id="eventList" class="event-list"></div>
+  </section>
 
   <footer>
-    <p>© 2026 EventHub</p>
+    <div class="footer-inner">
+      <strong>EventHub</strong>
+      <span>MAKE EVERY MOMENT COUNT.</span>
+      <p>© 2026 EventHub. All rights reserved.</p>
+    </div>
   </footer>
 
-  <script src="script.js"></script>
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>

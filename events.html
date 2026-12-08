@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>イベント管理 | EventHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-layout">
+
+<aside class="app-sidebar">
+  <a href="index.html" class="sidebar-brand">
+    <span class="brand-mark">E</span>
+    <span>EventHub</span>
+  </a>
+
+  <div class="sidebar-label">WORKSPACE</div>
+
+  <nav class="sidebar-nav">
+    <a href="index.html" class="sidebar-link">
+      <span class="nav-icon">⌂</span>
+      <span>ダッシュボード</span>
+    </a>
+    <a href="events.html" class="sidebar-link active">
+      <span class="nav-icon">▦</span>
+      <span>イベント管理</span>
+    </a>
+    <a href="accounting.html" class="sidebar-link">
+      <span class="nav-icon">￥</span>
+      <span>会計管理</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-profile">
+      <div class="profile-avatar">EH</div>
+      <div>
+        <strong>Event Organizer</strong>
+        <small>管理ワークスペース</small>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="container">
+
+  <section class="page-intro">
+    <p class="eyebrow">EVENT MANAGEMENT</p>
+    <h1>イベント管理</h1>
+    <p>作成したイベントを確認・管理できます。</p>
+  </section>
+
+  <section class="events-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>すべてのイベント</h2>
+        <p class="section-description">
+          イベントを選択して詳細を確認できます。
+        </p>
+      </div>
+
+      <button id="addButton" class="primary-button">
+        ＋ イベントを作成
+      </button>
+    </div>
+
+    <form id="eventForm" class="event-form" hidden>
+      <div class="form-heading">
+        <p class="eyebrow">NEW EVENT</p>
+        <h3>新しいイベント</h3>
+      </div>
+
+      <label>
+        イベント名
+        <input id="eventName" type="text" required
+          placeholder="例：交流会">
+      </label>
+
+      <label>
+        開催日
+        <input id="eventDate" type="date" required>
+      </label>
+
+      <label>
+        開催場所
+        <input id="eventPlace" type="text" required
+          placeholder="例：札幌市内">
+      </label>
+
+      <div class="form-buttons">
+        <button type="submit" class="primary-button">作成する</button>
+        <button type="button" id="cancelButton" class="cancel">
+          キャンセル
+        </button>
+      </div>
+    </form>
+
+    <div id="eventsList" class="event-list"></div>
+
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>EventHub</strong>
+      <span>MAKE EVERY MOMENT COUNT.</span>
+      <p>© 2026 EventHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+</main>
+
+<script src="events.js"></script>
+</body>
+</html>
